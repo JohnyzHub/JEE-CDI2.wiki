@@ -74,12 +74,14 @@ Events:
 
 
 There are two ways to enable scanning of CDI beans, in a given application:
-                 1. Adding beans.xml file under the META-INF directory or under the WEB-INF directory of the application
+                
+                1. Adding beans.xml file under the META-INF directory or under the WEB-INF directory of the application
                           The bean-discovery-mode attribute should have one of the three possible values.
                               all        -         all components are processed
                               annotated  -         only components with a class-level annotation are processed
                               None       -         CDI is effectively disabled. This comes in very handy if you have 
                                                    another DI system that uses annotations such as Guice or Spring 
+
                  2. Do not have beans.xml file.
                          If the application doesn't find beans.xml file, it will enable all the bean classes with class 
                          level annotations. That means, it takes bean-discover-mode=annotated by default.
