@@ -28,16 +28,18 @@ Alternative – Alternative beans. Must be enabled in beans.xml file
 
 Scopes:
 
-ApplicationScoped – Entire duration of application.
-SessionScoped – Entire duration of a session.
-ReuqestScoped – For a single request
-ConversationScoped – Associated with user, spans multiple requests and is demarcated programatically by the application.
-Dependent (Default scope) – this scope starts with bean injection and ends with bean removal.
+          ApplicationScoped – Entire duration of application.
+          SessionScoped – Entire duration of a session.
+          ReuqestScoped – For a single request
+          ConversationScoped – Associated with user, spans multiple requests 
+                               and is demarcated programatically by the application.
+          Dependent (Default scope) – this scope starts with bean injection 
+                               and ends with bean removal.
+
 Interceptors:
 
-1. Interceptor 			-	Cross-cutting functionality. Notice that it is a POJO class.
-						It has method(s) with @AroundConstruct and/or @AroundInvoke.
-						This class doesn't need special annotation.
+1. Interceptor 			-	Cross-cutting functionality. This class is annotated with @Interceptor.
+						It has method(s) annotated with @AroundConstruct and/or @AroundInvoke.
 2. Interceptors 		– 	For chaining the one or more interceptors
 3. ExcludeClassInterceptors 	– 	Excludes method(s) from the interceptors declared at the class level.
 4. InterceptorBinding 		– 	Binds the interceptor class(es) with intercepted class.
@@ -58,6 +60,7 @@ Decorators:
 
 
 Interceptor, Decorators must be enabled explicitly in beans.xml file
+
 Events:
 
 1. Event* - Event object
